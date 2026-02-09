@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to bottom, #87CEEB 0%, #98D8C8 100%);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Front Page with Button */
+        .front-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .front-page.hide {
+            animation: fadeOut 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+        }
+
+        .main-title {
+            font-size: 3em;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: white;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .grow-button {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s ease infinite;
+        }
+
+        .grow-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Garden Container */
+        .garden {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .garden.show {
+            display: block;
+        }
+
+        /* Ground */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to bottom, #8B7355 0%, #654321 100%);
+            border-radius: 50% 50% 0 0;
+            z-index: 1;
+        }
+
+        .grass {
+            position: absolute;
+            bottom: 180px;
+            width: 100%;
+            height: 30px;
+            background: #228B22;
+            z-index: 2;
+        }
+
+        /* Flower Container */
+        .flower-container {
+            position: absolute;
+            bottom: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        /* Stem */
+        .stem {
+            width: 8px;
+            height: 0;
+            background: linear-gradient(to bottom, #90EE90 0%, #228B22 100%);
+            margin: 0 auto;
+            position: relative;
+            border-radius: 4px;
+            animation: growStem 2s ease forwards, swayStems 3s ease-in-out 3.5s infinite;
+        }
+
+        @keyframes growStem {
+            to {
+                height: 250px;
+            }
+        }
+
+        @keyframes swayStems {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(3deg);
+            }
+            75% {
+                transform: rotate(-3deg);
+            }
+        }
+
+        /* Leaves */
+        .leaf {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background: #32CD32;
+            border-radius: 0 50% 50% 0;
+            opacity: 0;
+        }
+
+        .leaf.left {
+            left: -35px;
+            top: 100px;
+            transform: rotate(-45deg);
+            animation: growLeaf 0.8s ease 1.5s forwards;
+        }
+
+        .leaf.right {
+            right: -35px;
+            top: 150px;
+            transform: rotate(45deg) scaleX(-1);
+            animation: growLeaf 0.8s ease 1.7s forwards;
+        }
+
+        @keyframes growLeaf {
+            to {
+                opacity: 1;
+                transform: rotate(-45deg) scale(1);
+            }
+        }
+
+        /* Flower Head - NOW WITH DANCING! */
+        .flower-head {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            animation: bloomFlower 1.5s ease 2s forwards, danceFlower 3s ease-in-out 3.5s infinite;
+        }
+
+        @keyframes bloomFlower {
+            0% {
+                transform: translateX(-50%) scale(0) rotate(0deg);
+            }
+            60% {
+                transform: translateX(-50%) scale(1.1) rotate(10deg);
+            }
+            100% {
+                transform: translateX(-50%) scale(1) rotate(0deg);
+            }
+        }
+
+        /* Dancing Animation - flowers sway side to side */
+        @keyframes danceFlower {
+            0%, 100% {
+                transform: translateX(-50%) scale(1) rotate(0deg);
+            }
+            25% {
+                transform: translateX(-50%) scale(1.05) rotate(10deg);
+            }
+            50% {
+                transform: translateX(-50%) scale(1) rotate(0deg);
+            }
+            75% {
+                transform: translateX(-50%) scale(1.05) rotate(-10deg);
+            }
+        }
+
+        /* Petals */
+        .petal {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(to bottom, #FF69B4 0%, #FF1493 100%);
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom center;
+        }
+
+        .petal:nth-child(1) {
+            transform: rotate(0deg) translateY(-30px);
+        }
+
+        .petal:nth-child(2) {
+            transform: rotate(72deg) translateY(-30px);
+        }
+
+        .petal:nth-child(3) {
+            transform: rotate(144deg) translateY(-30px);
+        }
+
+        .petal:nth-child(4) {
+            transform: rotate(216deg) translateY(-30px);
+        }
+
+        .petal:nth-child(5) {
+            transform: rotate(288deg) translateY(-30px);
+        }
+
+        /* Center of flower */
+        .flower-center {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Multiple flowers - each dances slightly differently */
+        .flower-container:nth-child(2) {
+            left: 30%;
+            animation-delay: 0.5s;
+        }
+
+        .flower-container:nth-child(2) .stem {
+            animation: growStem 2s ease 0.5s forwards, swayStems 3.5s ease-in-out 4s infinite;
+            height: 0;
+        }
+
+        .flower-container:nth-child(2) .leaf.left {
+            animation-delay: 2s;
+        }
+
+        .flower-container:nth-child(2) .leaf.right {
+            animation-delay: 2.2s;
+        }
+
+        .flower-container:nth-child(2) .flower-head {
+            animation: bloomFlower 1.5s ease 2.5s forwards, danceFlower 3.2s ease-in-out 4s infinite;
+        }
+
+        .flower-container:nth-child(2) .petal {
+            background: linear-gradient(to bottom, #FFB6C1 0%, #FF69B4 100%);
+        }
+
+        .flower-container:nth-child(3) {
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .flower-container:nth-child(3) .stem {
+            animation: growStem 2s ease 1s forwards, swayStems 2.8s ease-in-out 4.5s infinite;
+            height: 0;
+        }
+
+        .flower-container:nth-child(3) .leaf.left {
+            animation-delay: 2.5s;
+        }
+
+        .flower-container:nth-child(3) .leaf.right {
+            animation-delay: 2.7s;
+        }
+
+        .flower-container:nth-child(3) .flower-head {
+            animation: bloomFlower 1.5s ease 3s forwards, danceFlower 3.5s ease-in-out 4.5s infinite;
+        }
+
+        .flower-container:nth-child(3) .petal {
+            background: linear-gradient(to bottom, #DDA0DD 0%, #DA70D6 100%);
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            top: 50px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sunrise 2s ease 1s forwards;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+            z-index: 0;
+        }
+
+        @keyframes sunrise {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .sun-ray {
+            position: absolute;
+            width: 4px;
+            height: 20px;
+            background: #FFD700;
+            top: 50%;
+            left: 50%;
+            transform-origin: center;
+            animation: rotateRays 4s linear infinite;
+        }
+
+        @keyframes rotateRays {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .sun-ray:nth-child(1) { transform: rotate(0deg) translateY(-50px); }
+        .sun-ray:nth-child(2) { transform: rotate(45deg) translateY(-50px); }
+        .sun-ray:nth-child(3) { transform: rotate(90deg) translateY(-50px); }
+        .sun-ray:nth-child(4) { transform: rotate(135deg) translateY(-50px); }
+        .sun-ray:nth-child(5) { transform: rotate(180deg) translateY(-50px); }
+        .sun-ray:nth-child(6) { transform: rotate(225deg) translateY(-50px); }
+        .sun-ray:nth-child(7) { transform: rotate(270deg) translateY(-50px); }
+        .sun-ray:nth-child(8) { transform: rotate(315deg) translateY(-50px); }
+
+        /* BUTTERFLY WITH MESSAGE BOX */
+        .butterfly-message {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        /* Butterfly */
+        .butterfly {
+            font-size: 35px;
+            margin-right: 12px;
+            animation: flutter 0.3s ease-in-out infinite alternate;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes flutter {
+            from {
+                transform: rotate(-5deg);
+            }
+            to {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* Message Box */
+        .message-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            min-width: 200px;
+            max-width: 350px;
+            position: relative;
+        }
+
+        .message-box::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid rgba(255, 255, 255, 0.95);
+        }
+
+        .message-text {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .message-number {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Flying Animations */
+        .fly-1 {
+            animation: fly1 10s ease-in-out 4s forwards;
+            top: 10%;
+        }
+
+        .fly-2 {
+            animation: fly2 11s ease-in-out 7s forwards;
+            top: 25%;
+        }
+
+        .fly-3 {
+            animation: fly3 10.5s ease-in-out 10s forwards;
+            top: 40%;
+        }
+
+        .fly-4 {
+            animation: fly4 11.5s ease-in-out 13s forwards;
+            top: 15%;
+        }
+
+        .fly-5 {
+            animation: fly5 10s ease-in-out 16s forwards;
+            top: 30%;
+        }
+
+        @keyframes fly1 {
+            0% {
+                left: -450px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                top: 5%;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                left: 110%;
+                opacity: 0;
+                top: 15%;
+            }
+        }
+
+        @keyframes fly2 {
+            0% {
+                left: -450px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                top: 20%;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                left: 110%;
+                opacity: 0;
+                top: 30%;
+            }
+        }
+
+        @keyframes fly3 {
+            0% {
+                left: -450px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                top: 35%;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                left: 110%;
+                opacity: 0;
+                top: 45%;
+            }
+        }
+
+        @keyframes fly4 {
+            0% {
+                left: -450px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                top: 10%;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                left: 110%;
+                opacity: 0;
+                top: 20%;
+            }
+        }
+
+        @keyframes fly5 {
+            0% {
+                left: -450px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                top: 25%;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                left: 110%;
+                opacity: 0;
+                top: 35%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .message-box {
+                min-width: 150px;
+                max-width: 250px;
+                padding: 12px 18px;
+            }
+
+            .message-text {
+                font-size: 0.9em;
+            }
+
+            .butterfly {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Front Page -->
+    <div class="front-page" id="frontPage">
+        <h1 class="main-title">So Sorry Mommy</h1>
+        <p class="subtitle">Click the button to see magic happen...</p>
+        <button class="grow-button" onclick="startGarden()">Click Me</button>
+    </div>
+
+    <!-- Garden with Growing Flowers AND Butterflies with Messages -->
+    <div class="garden" id="garden">
+        <div class="sun">
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+        </div>
+
+        <!-- BUTTERFLIES WITH MESSAGES -->
+        <!-- Message 1 -->
+        <div class="butterfly-message fly-1">
+            <div class="butterfly">🦋</div>
+            <div class="message-box">
+                <div class="message-number">1</div>
+                <p class="message-text">I'm so grateful to have you in my life ❤️</p>
+            </div>
+        </div>
+
+        <!-- Message 2 -->
+        <div class="butterfly-message fly-2">
+            <div class="butterfly">🦋</div>
+            <div class="message-box">
+                <div class="message-number">2</div>
+                <p class="message-text">Every moment with you is precious to me</p>
+            </div>
+        </div>
+
+        <!-- Message 3 -->
+        <div class="butterfly-message fly-3">
+            <div class="butterfly">🦋</div>
+            <div class="message-box">
+                <div class="message-number">3</div>
+                <p class="message-text">You are the most amazing person I know, and I'm so lucky to have you.</p>
+            </div>
+        </div>
+
+        <!-- Message 4 -->
+        <div class="butterfly-message fly-4">
+            <div class="butterfly">🦋</div>
+            <div class="message-box">
+                <div class="message-number">4</div>
+                <p class="message-text">I promise to do better, to listen more, and never take you for granted.</p>
+            </div>
+        </div>
+
+        <!-- Message 5 -->
+        <div class="butterfly-message fly-5">
+            <div class="butterfly">🦋</div>
+            <div class="message-box">
+                <div class="message-number">5</div>
+                <p class="message-text">Relationship is a journey. so we should grow together, hurt together, explore together and learn together ❤️</p>
+            </div>
+        </div>
+
+        <!-- Flower 1 (Center) -->
+        <div class="flower-container">
+            <div class="stem">
+                <div class="leaf left"></div>
+                <div class="leaf right"></div>
+            </div>
+            <div class="flower-head">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="flower-center"></div>
+            </div>
+        </div>
+
+        <!-- Flower 2 (Left) -->
+        <div class="flower-container">
+            <div class="stem">
+                <div class="leaf left"></div>
+                <div class="leaf right"></div>
+            </div>
+            <div class="flower-head">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="flower-center"></div>
+            </div>
+        </div>
+
+        <!-- Flower 3 (Right) -->
+        <div class="flower-container">
+            <div class="stem">
+                <div class="leaf left"></div>
+                <div class="leaf right"></div>
+            </div>
+            <div class="flower-head">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="flower-center"></div>
+            </div>
+        </div>
+
+        <div class="grass"></div>
+        <div class="ground"></div>
+    </div>
+
+    <script>
+        function startGarden() {
+            const frontPage = document.getElementById('frontPage');
+            const garden = document.getElementById('garden');
+            
+            // Hide front page with animation
+            frontPage.classList.add('hide');
+            
+            // Show garden after fade out
+            setTimeout(() => {
+                frontPage.style.display = 'none';
+                garden.classList.add('show');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
